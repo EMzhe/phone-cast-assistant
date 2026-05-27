@@ -1,0 +1,247 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, height=1080">
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap");
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0D1117;
+      color: #E6EDF3;
+      font-family: "Inter", sans-serif;
+      overflow: hidden;
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .title { font-size: 96px; font-weight: 800; letter-spacing: -2px; }
+    .subtitle { font-size: 28px; color: #8B949E; margin-top: 16px; }
+    .accent { color: #58A6FF; }
+    .green { color: #3FB950; }
+
+    .phone-frame {
+      width: 240px; height: 480px;
+      border: 3px solid #30363D;
+      border-radius: 32px;
+      background: #161B22;
+      position: relative;
+      overflow: hidden;
+    }
+    .phone-frame .screen {
+      position: absolute; inset: 8px;
+      border-radius: 24px;
+      background: #0D1117;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .feature-list li {
+      font-size: 32px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .feature-dot {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: #3FB950;
+      flex-shrink: 0;
+    }
+
+    .qr-box {
+      width: 120px; height: 120px;
+      border: 3px solid #58A6FF;
+      border-radius: 8px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: repeat(5, 1fr);
+      gap: 2px;
+      padding: 8px;
+    }
+    .qr-cell { border-radius: 2px; }
+    .qr-cell.on { background: #E6EDF3; }
+    .qr-cell.off { background: transparent; }
+
+    .arrow {
+      position: absolute;
+      width: 80px; height: 4px;
+      background: #58A6FF;
+    }
+    .arrow::after {
+      content: "";
+      position: absolute;
+      right: -8px; top: -6px;
+      border: 8px solid transparent;
+      border-left: 10px solid #58A6FF;
+    }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      color: #3FB950;
+      font-family: "JetBrains Mono", monospace;
+    }
+    .status-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #3FB950;
+    }
+  </style>
+</head>
+<body>
+  <!-- Scene 1: Intro -->
+  <div data-composition-id="root" data-width="1920" data-height="1080" data-start="0" data-duration="32">
+
+    <!-- Scene 1: Intro (0-6s) -->
+    <div id="s1" class="scene" data-start="0" data-duration="7" data-track-index="0">
+      <div class="title" id="s1-title">投屏<span class="accent">助手</span></div>
+      <div class="subtitle" id="s1-sub">手机远程控制 · 低延迟 · P2P 直连</div>
+    </div>
+
+    <!-- Scene 2: Pairing (7-14s) -->
+    <div id="s2" class="scene" data-start="7" data-duration="8" data-track-index="1">
+      <div style="display: flex; align-items: center; gap: 120px;">
+        <div class="phone-frame" id="s2-phone-a">
+          <div class="screen">
+            <div class="qr-box" id="s2-qr">
+              <div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell off"></div><div class="qr-cell on"></div>
+              <div class="qr-cell on"></div><div class="qr-cell off"></div><div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell off"></div>
+              <div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell off"></div><div class="qr-cell on"></div><div class="qr-cell on"></div>
+              <div class="qr-cell off"></div><div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell off"></div><div class="qr-cell on"></div>
+              <div class="qr-cell on"></div><div class="qr-cell off"></div><div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell on"></div>
+            </div>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
+          <div class="status-bar" id="s2-status">
+            <div class="status-dot"></div>
+            <span>扫描连接中...</span>
+          </div>
+        </div>
+        <div class="phone-frame" id="s2-phone-b">
+          <div class="screen">
+            <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#58A6FF" stroke-width="1.5" id="s2-cam">
+              <rect x="2" y="2" width="20" height="20" rx="2"/>
+              <circle cx="12" cy="12" r="3"/>
+              <line x1="2" y1="8" x2="22" y2="8"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scene 3: Mirroring (14-22s) -->
+    <div id="s3" class="scene" data-start="14" data-duration="9" data-track-index="2">
+      <div style="display: flex; align-items: center; gap: 80px;">
+        <div class="phone-frame" id="s3-phone-host" style="width: 320px; height: 640px;">
+          <div class="screen" style="background: linear-gradient(135deg, #1a1e2e 0%, #0f1923 100%);">
+            <div style="width: 80%; height: 60%; border: 2px solid #30363D; border-radius: 8px; display: flex; flex-direction: column; gap: 6px; padding: 12px;">
+              <div style="height: 8px; background: #30363D; border-radius: 4px; width: 100%;"></div>
+              <div style="height: 8px; background: #30363D; border-radius: 4px; width: 70%;"></div>
+              <div style="height: 8px; background: #58A6FF; border-radius: 4px; width: 40%;"></div>
+              <div style="flex: 1;"></div>
+              <div style="height: 32px; background: #3FB950; border-radius: 8px; width: 100%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 24px;">
+          <svg id="s3-arrow" width="120" height="40" viewBox="0 0 120 40">
+            <line x1="0" y1="20" x2="100" y2="20" stroke="#58A6FF" stroke-width="3"/>
+            <polygon points="100,8 120,20 100,32" fill="#58A6FF"/>
+          </svg>
+          <div class="status-bar" id="s3-status">
+            <div class="status-dot"></div>
+            <span>实时投屏中 · 720p · 30fps</span>
+          </div>
+        </div>
+
+        <div class="phone-frame" id="s3-phone-client" style="width: 320px; height: 640px;">
+          <div class="screen" style="background: linear-gradient(135deg, #1a1e2e 0%, #0f1923 100%);">
+            <div style="width: 80%; height: 60%; border: 2px solid #30363D; border-radius: 8px; display: flex; flex-direction: column; gap: 6px; padding: 12px;">
+              <div style="height: 8px; background: #30363D; border-radius: 4px; width: 100%;"></div>
+              <div style="height: 8px; background: #30363D; border-radius: 4px; width: 70%;"></div>
+              <div style="height: 8px; background: #58A6FF; border-radius: 4px; width: 40%;"></div>
+              <div style="flex: 1;"></div>
+              <div style="height: 32px; background: #3FB950; border-radius: 8px; width: 100%;"></div>
+            </div>
+            <svg id="s3-touch" width="24" height="24" viewBox="0 0 24 24" style="position: absolute; bottom: 80px; left: 50%; transform: translateX(-50%);">
+              <circle cx="12" cy="12" r="10" fill="none" stroke="#F85149" stroke-width="2" opacity="0.8"/>
+              <circle cx="12" cy="12" r="3" fill="#F85149"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scene 4: Outro (22-32s) -->
+    <div id="s4" class="scene" data-start="22" data-duration="10" data-track-index="3">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 48px;">
+        <div class="title" id="s4-title" style="font-size: 64px;">投屏<span class="accent">助手</span></div>
+        <ul class="feature-list" id="s4-features">
+          <li><div class="feature-dot"></div>WebRTC P2P 直连，延迟低于 200ms</li>
+          <li><div class="feature-dot"></div>一键扫码配对，无需注册登录</li>
+          <li><div class="feature-dot"></div>屏幕镜像 + 远程触控</li>
+          <li><div class="feature-dot"></div>端到端加密，安全无忧</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    // Scene 1: Intro
+    tl.from("#s1-title", { y: 60, opacity: 0, scale: 0.9, duration: 0.7, ease: "expo.out" }, 0.2);
+    tl.from("#s1-sub", { y: 30, opacity: 0, duration: 0.5, ease: "power2.out" }, 0.6);
+
+    // Scene 2: Pairing
+    tl.from("#s2-phone-a", { x: -200, opacity: 0, duration: 0.6, ease: "expo.out" }, 7.2);
+    tl.from("#s2-phone-b", { x: 200, opacity: 0, duration: 0.6, ease: "expo.out" }, 7.4);
+    tl.from("#s2-status", { y: 20, opacity: 0, duration: 0.4, ease: "power2.out" }, 7.8);
+    tl.from("#s2-qr", { scale: 0.5, opacity: 0, duration: 0.5, ease: "back.out(1.7)" }, 8.0);
+    tl.from("#s2-cam", { scale: 0, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 8.3);
+
+    // Scene 3: Mirroring
+    tl.from("#s3-phone-host", { x: -300, opacity: 0, duration: 0.7, ease: "expo.out" }, 14.2);
+    tl.from("#s3-phone-client", { x: 300, opacity: 0, duration: 0.7, ease: "expo.out" }, 14.4);
+    tl.from("#s3-arrow", { scaleX: 0, opacity: 0, transformOrigin: "left center", duration: 0.5, ease: "expo.out" }, 14.8);
+    tl.from("#s3-status", { y: 20, opacity: 0, duration: 0.4, ease: "power2.out" }, 15.0);
+    tl.from("#s3-touch", { scale: 0, opacity: 0, duration: 0.3, ease: "back.out(2)" }, 16.0);
+    tl.to("#s3-touch", { scale: 1.5, opacity: 0, duration: 0.8, ease: "power2.in", repeat: 3, yoyo: true }, 16.5);
+
+    // Scene 4: Outro
+    tl.from("#s4-title", { y: 40, opacity: 0, duration: 0.6, ease: "expo.out" }, 22.2);
+    tl.from("#s4-features li", { x: -60, opacity: 0, duration: 0.5, stagger: 0.15, ease: "expo.out" }, 22.6);
+
+    // Final fade
+    tl.to("#s4", { opacity: 0, duration: 1.0, ease: "power2.in" }, 31.0);
+
+    window.__timelines["root"] = tl;
+  </script>
+</body>
+</html>
